@@ -35,7 +35,8 @@ class ReorientUp(ShadowHandBase):
         if self.obs_type in _DexRepEncoder_Map.keys():
             assert "dexrep" in cfg.keys()
             self.use_dexrep = True
-            self.DexRepEncoder = _DexRepEncoder_Map[self.obs_type](cfg)
+            # self.DexRepEncoder = _DexRepEncoder_Map[self.obs_type](cfg)
+            self.DexRepEncoder = _DexRepEncoder_Map[self.obs_type](cfg, self.device)
         else:
             self.use_dexrep = False
 

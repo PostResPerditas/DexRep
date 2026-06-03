@@ -38,7 +38,8 @@ class HandOver(ShadowHandBase):
             assert "dexrep" in cfg.keys()
             self.use_dexrep = True
             self.use_which_hand = Hand_Maping_Dict[self.obs_type]
-            self.DexRepEncoder = _DexRepEncoder_Map[self.obs_type](cfg)
+            # self.DexRepEncoder = _DexRepEncoder_Map[self.obs_type](cfg)
+            self.DexRepEncoder = _DexRepEncoder_Map[self.obs_type](cfg, self.device)
         else:
             self.use_dexrep = False
 
